@@ -1,6 +1,11 @@
 # ---------------------
 # Environment Variables
 # ---------------------
+# These lines export the Wayland/Sway session variables into systemd's
+# user environment and D-Bus activation environment. This is required so
+# user services/portals (xdg-desktop-portal-wlr, pipewire, screensharing,
+# kanshi, etc.) can see WAYLAND_DISPLAY/SWAYSOCK/XDG_CURRENT_DESKTOP and
+# work correctly after login.
 
 exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 exec systemctl --user import-environment DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
@@ -62,11 +67,12 @@ client.background        $bg
 # Autostart Applications
 # ----------------------
 
-exec dunst
+exec swaync
+exec kanshi
 # exec mpd
 exec udiskie --tray --notify
 exec swayidle -w timeout 300 'swaylock -f -c 000000' timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' before-sleep 'swaylock -f -c 000000'
-exec /home/penzulo/.local/bin/waypaper --restore
+exec waypaper --restore
 
 
 # ------------------
@@ -76,6 +82,7 @@ exec /home/penzulo/.local/bin/waypaper --restore
 # Config management
 bindsym $mod+Control+r reload; exec notify-send "Sway config reloaded!"
 bindsym $mod+Control+k exec $terminal_primary -e helix ~/.config/sway/config
+bindsym $mod+Shift+w exec waypaper
 
 # Screenshots (using grim + slurp + satty)
 bindsym Print exec grim ~/Pictures/Screenshots/$(date +'%Y-%m-%d_%H-%M-%S.png')
@@ -115,11 +122,12 @@ bindsym $mod+b exec brave
 bindsym $mod+e exec $gui_file_manager
 bindsym $mod+Shift+e exec $terminal_secondary --class $tui_file_manager -e $tui_file_manager
 bindsym $mod+Escape exec $terminal_primary -e helix
-bindsym $mod+p exec ~/.local/bin/wofi-pass -t
+bindsym $mod+p exec bitwarden-desktop
 bindsym $mod+c exec qalculate-gtk
 bindsym $mod+m exec $terminal_primary --class ncmpcpp -e ncmpcpp
 bindsym Control+Shift+Escape exec $terminal_primary --class btop -e btop
 bindsym $mod+BackSpace exec "wofi-emoji"
+bindsym $mod+n exec swaync-client -t -sw
 
 # Networking
 bindsym $mod+Shift+n exec iwgtk
@@ -308,43 +316,9 @@ output HDMI-A-1 {
 }
 
 # --------
-# Sway Bar
+# Waybar
 # --------
 
 bar {
-    position top
-    status_command i3status-rs ~/.config/i3status-rust/config.toml
-    
-    # Swaybar font
-    font pango:JetBrainsMono Nerd Font 11
-    
-   
-    # Gruvbox Dark Colors
-    colors {
-        background #282828
-        statusline #ebdbb2
-        separator  #928374
-        
-        # Workspace colors: border, background, text
-        focused_workspace    #d3869b #d3869b #282828
-        active_workspace     #3c3836 #3c3836 #ebdbb2
-        inactive_workspace   #282828 #282828 #928374
-        urgent_workspace     #fb4934 #fb4934 #282828
-        binding_mode         #fabd2f #fabd2f #282828
-    }
-
-    # System tray on primary output only
-    # tray_output *
-    # tray_padding 2
-    # tray_bindsym button9 ContextMenu
-    # tray_bindcode event9 ContextMenu
-    icon_theme Papirus-Dark
-    
-    # Workspace buttons
-    workspace_buttons yes
-    workspace_min_width 40
-    strip_workspace_numbers yes
-    
-    # Hide workspace names when only one workspace
-    binding_mode_indicator yes
+    swaybar_command waybar
 }
