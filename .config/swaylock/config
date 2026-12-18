@@ -1,46 +1,66 @@
-# ────────────────────────────────
-# Gruvbox Dark - Swaylock Config
-# ────────────────────────────────
+# ────────────────────────────────────────────────
+# Tokyonight Night - Full-Featured Swaylock Config
+# ────────────────────────────────────────────────
 
-# Background
-image=/usr/share/backgrounds/Gruvbox/Mandalorian.jpg
-effect-blur=5x3
-effect-vignette=0.2:0.4
+# Live Frosted Desktop Background
+screenshots
+effect-scale=0.5
+effect-blur=9x5
+effect-scale=2
+effect-vignette=0.35:0.55
 
-# Clock
+# Clock, Date & Status Readouts
 clock
 timestr=%H:%M:%S
+datestr=%A, %d %b
 font=JetBrainsMono Nerd Font
-font-size=22
-text-color=fbf1c7ff
-text-clear-color=fbf1c7ff
-text-ver-color=fbf1c7ff
-text-wrong-color=cc241dff
+font-size=28
 
-# Indicator
+show-keyboard-layout
+layout-text-color=7aa2f7ff
+layout-bg-color=00000000
+layout-border-color=00000000
+
+show-failed-attempts
+
+text-color=c0caf5ff
+text-clear-color=e0af68ff
+text-caps-lock-color=e0af68ff
+text-ver-color=9ece6aff
+text-wrong-color=f7768eff
+
+# Indicator Geometry
 indicator
 indicator-idle-visible
-indicator-radius=100
-indicator-thickness=2
+indicator-radius=135
+indicator-thickness=5
 indicator-caps-lock
 
-# Indicator Colors
-inside-color=00000080
-inside-ver-color=00000080
-inside-wrong-color=00000080
+# Glass Fill & Ring Colors (Tokyonight Night)
+inside-color=1a1b26b8
+inside-clear-color=1a1b26cc
+inside-caps-lock-color=1a1b26cc
+inside-ver-color=1a1b26d9
+inside-wrong-color=2d1824d9
 
-ring-color=00000000
-ring-ver-color=d79921ff
-ring-wrong-color=cc241dff
+ring-color=7aa2f755
+ring-clear-color=e0af68ff
+ring-caps-lock-color=e0af68ff
+ring-ver-color=9ece6aff
+ring-wrong-color=f7768eff
 
-line-color=00000000
-separator-color=00000000
-key-hl-color=d79921ff
-bs-hl-color=d79921ff
+line-uses-ring
+separator-color=1a1b26ff
+
+# Keypress & Backspace Arc Highlights
+key-hl-color=7aa2f7ff
+bs-hl-color=f7768eff
+caps-lock-key-hl-color=e0af68ff
+caps-lock-bs-hl-color=f7768eff
 
 # Behavior
-fade-in=0.2
+fade-in=0.25
 grace=2
 grace-no-mouse
+ignore-empty-password
 daemonize
-

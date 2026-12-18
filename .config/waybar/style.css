@@ -1,0 +1,273 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+/* Unified rounded Tokyonight glass bar (switch background to transparent if you want floating pills only) */
+window#waybar {
+    background: rgba(26, 27, 38, 0.72);
+    border: 1px solid rgba(122, 162, 247, 0.22);
+    border-radius: 9999px;
+    margin: 8px 12px;
+    padding: 2px 6px;
+    color: #c0caf5;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+
+window#waybar > box,
+window#waybar box.horizontal {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Base text + icon glass pills with smooth hover transition */
+#window,
+#mode,
+#scratchpad,
+#mpd,
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#temperature,
+#backlight,
+#keyboard-state,
+#language,
+#battery,
+#clock,
+#tray,
+#custom-media {
+    background: rgba(36, 40, 59, 0.65);
+    border: 1px solid rgba(192, 202, 245, 0.12);
+    border-radius: 9999px;
+    padding: 3px 12px;
+    margin: 4px 3px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+/* Evenly proportioned compact pills for icon-only modules */
+#idle_inhibitor,
+#power-profiles-daemon,
+#custom-notification,
+#custom-power {
+    background: rgba(36, 40, 59, 0.65);
+    border: 1px solid rgba(192, 202, 245, 0.12);
+    border-radius: 9999px;
+    padding: 3px 10px;
+    margin: 4px 3px;
+    min-width: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+/* Subtle hover glow across interactive pills */
+#window:hover,
+#mpd:hover,
+#idle_inhibitor:hover,
+#pulseaudio:hover,
+#network:hover,
+#power-profiles-daemon:hover,
+#cpu:hover,
+#memory:hover,
+#temperature:hover,
+#backlight:hover,
+#keyboard-state:hover,
+#language:hover,
+#battery:hover,
+#clock:hover,
+#custom-media:hover {
+    background: rgba(65, 72, 104, 0.78);
+    border-color: rgba(122, 162, 247, 0.48);
+    color: #ffffff;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Workspaces pill container and buttons */
+#workspaces {
+    background: rgba(36, 40, 59, 0.65);
+    border: 1px solid rgba(192, 202, 245, 0.12);
+    border-radius: 9999px;
+    padding: 2px 6px;
+    margin: 4px 3px;
+}
+
+#workspaces button {
+    color: #a9b1d6;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0 9px;
+    margin: 1px;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+#workspaces button:hover {
+    background: rgba(122, 162, 247, 0.18);
+    border-color: rgba(122, 162, 247, 0.35);
+    color: #c0caf5;
+}
+
+#workspaces button.focused {
+    background: rgba(122, 162, 247, 0.30);
+    border-color: rgba(122, 162, 247, 0.68);
+    color: #ffffff;
+}
+
+#workspaces button.urgent {
+    background: rgba(247, 118, 142, 0.32);
+    border-color: rgba(247, 118, 142, 0.70);
+    color: #ffffff;
+}
+
+/* Tokyonight semantic accents per module */
+#mode {
+    background: rgba(187, 154, 247, 0.24);
+    border-color: rgba(187, 154, 247, 0.55);
+    color: #bb9af7;
+}
+
+#scratchpad {
+    color: #bb9af7;
+}
+
+#custom-media,
+#mpd {
+    color: #9ece6a;
+}
+
+#pulseaudio {
+    color: #7dcfff;
+}
+
+#pulseaudio.muted {
+    color: #565f89;
+}
+
+#network {
+    color: #7aa2f7;
+}
+
+#network.disconnected {
+    background: rgba(247, 118, 142, 0.24);
+    border-color: rgba(247, 118, 142, 0.52);
+    color: #f7768e;
+}
+
+#cpu {
+    color: #bb9af7;
+}
+
+#memory {
+    color: #7dcfff;
+}
+
+#temperature {
+    color: #e0af68;
+}
+
+#temperature.critical {
+    background: rgba(247, 118, 142, 0.30);
+    border-color: rgba(247, 118, 142, 0.65);
+    color: #f7768e;
+}
+
+#backlight {
+    color: #e0af68;
+}
+
+#battery {
+    color: #9ece6a;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: #73daca;
+}
+
+#battery.warning:not(.charging) {
+    background: rgba(224, 175, 104, 0.26);
+    border-color: rgba(224, 175, 104, 0.58);
+    color: #e0af68;
+}
+
+#battery.critical:not(.charging) {
+    background: rgba(247, 118, 142, 0.32);
+    border-color: rgba(247, 118, 142, 0.68);
+    color: #f7768e;
+}
+
+#clock {
+    color: #c0caf5;
+    border-color: rgba(122, 162, 247, 0.28);
+}
+
+#custom-power {
+    background: rgba(247, 118, 142, 0.20);
+    border-color: rgba(247, 118, 142, 0.45);
+    color: #f7768e;
+}
+
+#custom-power:hover {
+    background: rgba(247, 118, 142, 0.36);
+    border-color: rgba(247, 118, 142, 0.75);
+    color: #ffffff;
+}
+
+#tray > widget {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Popup menu & tooltip */
+menu,
+tooltip,
+tooltip decoration {
+    background: rgba(22, 22, 30, 0.94);
+    border: 1px solid rgba(122, 162, 247, 0.30);
+    border-radius: 14px;
+    color: #c0caf5;
+}
+
+menuitem {
+    border-radius: 10px;
+    padding: 4px 10px;
+    transition: background-color 140ms ease, color 140ms ease;
+}
+
+menuitem:hover {
+    background: rgba(122, 162, 247, 0.28);
+    color: #ffffff;
+}
+
+/* Notification bell states */
+#custom-notification {
+    color: #7aa2f7;
+}
+
+#custom-notification.notification,
+#custom-notification.dnd-notification {
+    background: rgba(187, 154, 247, 0.24);
+    border-color: rgba(187, 154, 247, 0.55);
+    color: #bb9af7;
+}
+
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification {
+    color: #f7768e;
+}
+
+#custom-notification.dnd-notification {
+    background: rgba(247, 118, 142, 0.24);
+    border-color: rgba(247, 118, 142, 0.52);
+}

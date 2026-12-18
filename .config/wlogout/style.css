@@ -1,0 +1,87 @@
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "Inter Display", sans-serif;
+}
+
+window {
+    background-color: rgba(26, 27, 38, 0.72);
+}
+
+button {
+    color: #c0caf5;
+    background-color: rgba(36, 40, 59, 0.85);
+    border: 2px solid #565f89;
+    border-radius: 20px;
+    margin: 12px;
+    padding: 20px;
+    font-size: 16px;
+    font-weight: 600;
+    background-repeat: no-repeat;
+    background-position: center 28%;
+    background-size: 26%;
+    transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+button:focus,
+button:active {
+    background-color: rgba(36, 40, 59, 0.95);
+    border-color: #bb9af7;
+    color: #bb9af7;
+    outline-style: none;
+}
+
+button:hover {
+    background-color: rgba(41, 46, 66, 0.98);
+    border-color: #7aa2f7;
+    color: #7aa2f7;
+}
+
+/* Destructive actions get subtle red/orange hover accents */
+#reboot:hover,
+#reboot:focus {
+    border-color: #ff9e64;
+    color: #ff9e64;
+}
+
+#shutdown:hover,
+#shutdown:focus {
+    border-color: #f7768e;
+    color: #f7768e;
+}
+
+/* Tela Circle Purple Dark SVG Icons */
+#lock {
+    background-image: image(
+        url("/usr/share/icons/Tela-circle-purple-dark/24/actions/system-lock-screen.svg"),
+        url("/usr/share/icons/Tela-circle-purple/24/actions/system-lock-screen.svg")
+    );
+}
+
+#logout {
+    background-image: image(
+        url("/usr/share/icons/Tela-circle-purple-dark/24/actions/system-log-out.svg"),
+        url("/usr/share/icons/Tela-circle-purple/24/actions/system-log-out.svg")
+    );
+}
+
+#suspend {
+    background-image: image(
+        url("/usr/share/icons/Tela-circle-purple-dark/24/actions/system-suspend.svg"),
+        url("/usr/share/icons/Tela-circle-purple/24/actions/system-suspend.svg")
+    );
+}
+
+#reboot {
+    background-image: image(
+        url("/usr/share/icons/Tela-circle-purple-dark/24/actions/system-reboot.svg"),
+        url("/usr/share/icons/Tela-circle-purple/24/actions/system-reboot.svg")
+    );
+}
+
+#shutdown {
+    background-image: image(
+        url("/usr/share/icons/Tela-circle-purple-dark/24/actions/system-shutdown.svg"),
+        url("/usr/share/icons/Tela-circle-purple/24/actions/system-shutdown.svg")
+    );
+}

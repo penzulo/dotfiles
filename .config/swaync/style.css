@@ -1,0 +1,266 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", "Inter Display", "Noto Sans", sans-serif;
+    font-size: 13px;
+}
+
+/* Main Control Center Panel */
+.control-center {
+    background: rgba(26, 27, 38, 0.78);
+    border: 1px solid rgba(122, 162, 247, 0.28);
+    border-radius: 20px;
+    padding: 12px;
+    color: #c0caf5;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.control-center-list {
+    background: transparent;
+}
+
+.control-center-list-placeholder {
+    color: #565f89;
+    opacity: 0.85;
+}
+
+/* Title Header & Pill Clear Button */
+.widget-title {
+    color: #c0caf5;
+    font-weight: bold;
+    margin: 4px 4px 10px 4px;
+}
+
+.widget-title > label {
+    font-size: 15px;
+    color: #c0caf5;
+}
+
+.widget-title > button {
+    background: rgba(36, 40, 59, 0.75);
+    border: 1px solid rgba(122, 162, 247, 0.30);
+    border-radius: 9999px;
+    color: #7aa2f7;
+    padding: 4px 14px;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.widget-title > button:hover {
+    background: rgba(122, 162, 247, 0.28);
+    border-color: rgba(122, 162, 247, 0.65);
+    color: #ffffff;
+}
+
+/* Do Not Disturb Pill Card */
+.widget-dnd {
+    background: rgba(36, 40, 59, 0.65);
+    border: 1px solid rgba(192, 202, 245, 0.12);
+    border-radius: 9999px;
+    padding: 6px 14px;
+    margin: 4px 0 8px 0;
+    color: #c0caf5;
+}
+
+.widget-dnd > switch {
+    background: rgba(86, 95, 137, 0.45);
+    border: 1px solid rgba(192, 202, 245, 0.16);
+    border-radius: 9999px;
+}
+
+.widget-dnd > switch:checked {
+    background: rgba(122, 162, 247, 0.45);
+    border-color: #7aa2f7;
+}
+
+.widget-dnd > switch slider {
+    background: #c0caf5;
+    border-radius: 9999px;
+}
+
+/* Volume & Backlight Pill Sliders */
+.widget-volume,
+.widget-backlight {
+    background: rgba(36, 40, 59, 0.65);
+    border: 1px solid rgba(192, 202, 245, 0.12);
+    border-radius: 9999px;
+    padding: 6px 14px;
+    margin: 4px 0;
+}
+
+.widget-volume > box > label {
+    color: #7dcfff;
+    padding-right: 6px;
+}
+
+.widget-backlight > box > label {
+    color: #e0af68;
+    padding-right: 6px;
+}
+
+scale trough {
+    background: rgba(26, 27, 38, 0.85);
+    border-radius: 9999px;
+    min-height: 6px;
+}
+
+scale highlight {
+    background: #7aa2f7;
+    border-radius: 9999px;
+}
+
+scale slider {
+    background: #c0caf5;
+    border: 1px solid #7aa2f7;
+    border-radius: 9999px;
+    min-width: 14px;
+    min-height: 14px;
+}
+
+/* MPRIS Media Player Card */
+.widget-mpris {
+    background: rgba(36, 40, 59, 0.65);
+    border: 1px solid rgba(158, 206, 106, 0.24);
+    border-radius: 16px;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+.widget-mpris-player {
+    background: transparent;
+    padding: 4px;
+}
+
+.widget-mpris-title {
+    color: #9ece6a;
+    font-weight: bold;
+}
+
+.widget-mpris-subtitle {
+    color: #a9b1d6;
+}
+
+.widget-mpris > box > button {
+    background: rgba(26, 27, 38, 0.65);
+    border: 1px solid rgba(192, 202, 245, 0.12);
+    border-radius: 9999px;
+    color: #c0caf5;
+    padding: 4px 10px;
+    margin: 2px;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.widget-mpris > box > button:hover {
+    background: rgba(122, 162, 247, 0.25);
+    border-color: #7aa2f7;
+    color: #ffffff;
+}
+
+/* Notification Cards (Popup & Control Center) */
+.floating-notifications {
+    background: transparent;
+}
+
+.notification-row {
+    outline: none;
+    margin: 4px 0;
+}
+
+.notification {
+    background: rgba(26, 27, 38, 0.84);
+    border: 1px solid rgba(122, 162, 247, 0.28);
+    border-radius: 16px;
+    padding: 8px;
+    margin: 4px 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.40);
+}
+
+.notification.critical {
+    border-color: rgba(247, 118, 142, 0.72);
+    background: rgba(45, 24, 36, 0.88);
+}
+
+.notification-content {
+    background: transparent;
+    padding: 4px;
+}
+
+.summary {
+    color: #c0caf5;
+    font-weight: bold;
+}
+
+.time {
+    color: #7aa2f7;
+    font-size: 11px;
+}
+
+.body {
+    color: #a9b1d6;
+}
+
+/* Close & Action Pill Buttons */
+.close-button {
+    background: rgba(247, 118, 142, 0.20);
+    border: 1px solid rgba(247, 118, 142, 0.45);
+    border-radius: 9999px;
+    color: #f7768e;
+    padding: 2px 6px;
+    margin: 4px;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.close-button:hover {
+    background: rgba(247, 118, 142, 0.40);
+    color: #ffffff;
+}
+/* Strip borders/fills from wrapper containers so only .notification draws the card */
+.notification-row,
+.notification-row > box,
+.notification-row > box > box,
+.notification-background,
+.notification-default-action {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notification {
+    background: rgba(26, 27, 38, 0.86);
+    border: 1px solid rgba(122, 162, 247, 0.28);
+    border-radius: 12px;
+    padding: 8px 12px;
+    margin: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.notification-content {
+    background: transparent;
+    padding: 0;
+}
+
+.summary,
+.body,
+.time {
+    font-family: "Inter Display", "Noto Sans", sans-serif;
+}
+
+.summary {
+    color: #c0caf5;
+    font-weight: 600;
+}
+
+.time {
+    color: #7aa2f7;
+    font-size: 11px;
+}
+
+.body {
+    color: #a9b1d6;
+}
+
+.black-window {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}

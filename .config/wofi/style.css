@@ -1,39 +1,84 @@
+* {
+    font-family: "Inter Display", "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 14px;
+}
+
 window {
-margin: 0px;
-border: 1px solid #928374;
-background-color: rgba(40, 40, 40, 0.8);
-}
-
-#input {
-margin: 5px;
-border: none;
-color: #ebdbb2;
-/* background-color: rgba(29, 32, 33, 0.8); */
-}
-
-#inner-box {
-margin: 5px;
-border: none;
-/* background-color: rgba(40, 40, 40, 0.8); */
+    margin: 0px;
+    border: 1px solid rgba(122, 162, 247, 0.32);
+    border-radius: 20px;
+    background-color: rgba(26, 27, 38, 0.82);
+    color: #c0caf5;
 }
 
 #outer-box {
-margin: 5px;
-border: none;
-/* background-color: rgba(40, 40, 40, 0.8); */
+    margin: 10px;
+    border: none;
+    background-color: transparent;
+}
+
+/* Pill-shaped search bar */
+#input {
+    margin: 4px 4px 10px 4px;
+    padding: 8px 16px;
+    border: 1px solid rgba(122, 162, 247, 0.35);
+    border-radius: 9999px;
+    background-color: rgba(36, 40, 59, 0.78);
+    color: #c0caf5;
+    box-shadow: none;
+    outline: none;
+}
+
+#input:focus {
+    border-color: #7aa2f7;
+    background-color: rgba(36, 40, 59, 0.92);
+}
+
+#input image {
+    color: #7aa2f7;
+    margin-right: 8px;
+}
+
+#inner-box {
+    margin: 0px;
+    border: none;
+    background-color: transparent;
 }
 
 #scroll {
-margin: 0px;
-border: none;
+    margin: 0px;
+    border: none;
+    background-color: transparent;
 }
 
-#text {
-margin: 5px;
-border: none;
-color: #ebdbb2;
+/* Application rows */
+#entry {
+    margin: 2px 4px;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    background-color: transparent;
+    transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 #entry:selected {
-/* background-color: rgba(29, 32, 33, 0.8); */
+    background-color: rgba(122, 162, 247, 0.26);
+    border: 1px solid rgba(122, 162, 247, 0.58);
+}
+
+#img {
+    margin-right: 10px;
+    background-color: transparent;
+}
+
+#text {
+    margin: 0px;
+    border: none;
+    color: #a9b1d6;
+    background-color: transparent;
+}
+
+#entry:selected #text {
+    color: #ffffff;
+    font-weight: 600;
 }

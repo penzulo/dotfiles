@@ -1,12 +1,17 @@
-# 🖥️ My Arch Linux Rice (Wayland Edition)
+# 🖥️ My Arch Linux Rice (Wayland / SwayFX Edition)
 
 [![Arch Linux](https://img.shields.io/badge/OS-Arch%20Linux-%231793d1?logo=arch-linux&logoColor=white)](https://archlinux.org)
-[![Sway](https://img.shields.io/badge/WM-Sway-%232da44e?logo=sway&logoColor=white)](https://swaywm.org)
-[![Gruvbox](https://img.shields.io/badge/Theme-Gruvbox%20Dark-%23b57614)](https://github.com/morhetz/gruvbox)
+[![SwayFX](https://img.shields.io/badge/WM-SwayFX-%232da44e?logo=sway&logoColor=white)](https://github.com/WillPower3309/swayfx)
+[![Tokyo Night](https://img.shields.io/badge/Theme-Tokyonight%20Night-%237aa2f7)](https://github.com/folke/tokyonight.nvim)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A clean, minimal, and keyboard-centric desktop setup for **Arch Linux + Sway (Wayland)**.
-This configuration is managed as a bare dotfiles repository and aims for a cohesive **Gruvbox Dark** workflow with practical defaults.
+A clean, minimal, and keyboard-centric desktop setup for **Arch Linux + SwayFX (Wayland)**.
+This configuration is managed as a bare dotfiles repository with a cohesive **Tokyonight Night** glass aesthetic across the compositor, bar, launcher, notifications, lock screen, power menu, GTK 3/4, Qt6, and login greeter.
+
+> [!IMPORTANT]
+> **Extra docs:**
+> - [docs/sway-setup.md](docs/sway-setup.md) — usage guide, SwayFX requirements, machine-specific quirks, and known loose ends
+> - [docs/system-files.md](docs/system-files.md) — reference copies of files outside `$HOME` (`/usr/share/wayland-sessions`, `/usr/local/bin/sway-custom`, `/etc/greetd`)
 
 ---
 
@@ -16,11 +21,11 @@ This configuration is managed as a bare dotfiles repository and aims for a cohes
 | :---: | :---: |
 | ![](Pictures/Screenshots/rice/clean.png) | ![](Pictures/Screenshots/rice/wofi.png) |
 
-| Notifications (SwayNC) | Lock Screen |
+| Notifications | Lock Screen |
 | :---: | :---: |
 | ![](Pictures/Screenshots/rice/dunst.png) | ![](Pictures/Screenshots/rice/lock.png) |
 
-> Screenshot filenames are kept as-is; the notifications screenshot may still show the old stack name.
+> Screenshots may still reflect the previous theme/notification stack until refreshed.
 
 ---
 
@@ -28,11 +33,13 @@ This configuration is managed as a bare dotfiles repository and aims for a cohes
 
 ### ⚙️ Core System
 - **OS** → Arch Linux
-- **Compositor/WM** → Sway (Wayland)
+- **Display Manager** → `greetd` + `cage` + `regreet` (see [docs/system-files.md](docs/system-files.md))
+- **Compositor/WM** → **SwayFX** (Wayland — uses rounded corners, blur, shadows, and `layer_effects`)
 - **Bar** → Waybar
-- **Launcher** → Wofi (with a local power menu script)
+- **Launcher** → Wofi
 - **Notifications** → SwayNC
-- **Idle/Lock** → swayidle + swaylock-effects
+- **Power Menu** → wlogout
+- **Idle/Lock** → swayidle + swaylock-effects (frosted live-screenshot blur)
 - **Wallpaper** → Waypaper (with `swaybg` backend)
 - **Display Profiles** → Kanshi (auto display/profile switching)
 
@@ -41,19 +48,21 @@ This configuration is managed as a bare dotfiles repository and aims for a cohes
 - **Shell** → Bash + Nushell, Starship prompt, Zoxide
 - **Editor** → Helix
 - **File Managers** → Yazi (TUI) + Thunar (GUI)
-- **Audio** → PipeWire + WirePlumber
-- **Media** → mpd + mpc + ncmpcpp, mpv
+- **Audio** → PipeWire + WirePlumber + `wiremix` (TUI)
+- **Network / Bluetooth** → `iwd` + `impala` (TUI) / `iwgtk`, `bluez` + `bluetui` (TUI)
+- **Media** → mpd + mpc + ncmpcpp, mpv, vlc
 - **Screenshots** → grim + slurp + satty
 - **Clipboard** → wl-clipboard
 - **Secrets** → Bitwarden desktop app (official GUI)
-- **System Utilities** → btop, fastfetch, udiskie, iwgtk/impala, qalculate-gtk
+- **System Utilities** → btop, fastfetch, udiskie, power-profiles-daemon, qalculate-gtk, jq
 
 ### 🎨 Theming
-- **Color Scheme** → Gruvbox Dark
-- **GTK Theme** → WhiteSur-Dark (as configured in Sway)
-- **Icons** → Tela Circle / Papirus (where configured)
-- **Cursor** → Bibata Modern Ice
-- **Fonts** → JetBrainsMono Nerd Font + Inter
+- **Color Scheme** → Tokyonight Night (SwayFX, Waybar, SwayNC, Swaylock, Wofi, wlogout, GTK 3/4, Qt6ct, ReGreet)
+- **GTK Theme** → `WhiteSur-Dark` (plus custom GTK 3/4 CSS)
+- **Qt Theme** → `qt6ct` (`Fusion` + `Tokyonight-Night.conf`)
+- **Icons** → `Tela-circle-purple` / `Tela-circle-purple-dark` (used by Sway, Qt6ct, ReGreet, and `wlogout`)
+- **Cursor** → `Bibata-Modern-Ice` (`Bibata-Modern-Ice-Right` on Sway `seat0`)
+- **Fonts** → `JetBrainsMono Nerd Font` + `Inter` / `Inter Display`
 
 ---
 
@@ -78,13 +87,13 @@ dot add <file>
 dot commit -m "..."
 ```
 
-> Note: local secrets, caches, and machine-specific state should not be committed.
+> Note: local secrets, caches, and machine-specific state should not be committed. System files outside `$HOME` are documented in [docs/system-files.md](docs/system-files.md).
 
 ---
 
 ## 📥 Installation (Arch Linux)
 
-> ⚠️ This setup targets **Wayland/Sway**. Make sure your GPU drivers and firmware are correctly installed first.
+> ⚠️ This setup targets **Wayland / SwayFX**. Make sure your GPU drivers and firmware are correctly installed first.
 
 ### 1) Install base prerequisites
 
@@ -104,24 +113,33 @@ makepkg -si
 
 Package names can vary slightly across repos/AUR. Verify with `pacman -Ss <name>` / `paru -Ss <name>` and keep the one that matches your system.
 
-#### Core Sway / Wayland desktop
+#### Core Wayland desktop & display manager
 
 ```bash
 sudo pacman -S --needed \
-  sway swaybg swayidle swaylock-effects waybar swaync \
-  wofi waypaper wl-clipboard wl-clip-persist \
+  swaybg swayidle waybar swaync wofi \
+  wl-clipboard wl-clip-persist \
   grim slurp satty \
   xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
-  xorg-xwayland qt5-wayland qt6-wayland polkit-gnome \
-  kanshi brightnessctl playerctl libnotify xdg-user-dirs
+  xorg-xwayland qt5-wayland qt6-wayland qt6ct polkit-gnome \
+  kanshi brightnessctl playerctl libnotify xdg-user-dirs \
+  power-profiles-daemon greetd greetd-regreet cage
 ```
+
+#### Compositor, lock screen, power menu & wallpaper (AUR / repo)
+
+```bash
+paru -S --needed swayfx swaylock-effects wlogout waypaper
+```
+
+> `swayfx` is **required** (config uses `corner_radius`, `shadows`, `blur`, and `layer_effects`). `swaylock-effects` is **required** (config uses `screenshots`, blur, vignette, clock, and indicator options).
 
 #### Audio (PipeWire)
 
 ```bash
 sudo pacman -S --needed \
   pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber \
-  pavucontrol
+  pavucontrol wiremix
 ```
 
 #### Network / Bluetooth / storage
@@ -129,7 +147,7 @@ sudo pacman -S --needed \
 ```bash
 sudo pacman -S --needed \
   iwd iwgtk impala \
-  bluez bluez-utils blueman \
+  bluez bluez-utils bluetui \
   udiskie udisks2 gvfs gvfs-mtp ntfs-3g
 ```
 
@@ -159,10 +177,10 @@ sudo pacman -S --needed \
 ```bash
 sudo pacman -S --needed \
   yazi thunar thunar-archive-plugin thunar-volman tumbler ffmpegthumbnailer \
-  mpv mpd mpc ncmpcpp \
+  mpv vlc mpd mpc ncmpcpp \
   zathura zathura-pdf-mupdf imv \
   qalculate-gtk gsimplecal \
-  bitwarden steam zed octopi
+  bitwarden zed octopi
 ```
 
 #### Fonts / themes / icons / cursor
@@ -173,21 +191,21 @@ sudo pacman -S --needed \
   papirus-icon-theme
 ```
 
-#### AUR / optional (install what you actually use)
+#### Additional AUR / optional packages
 
 ```bash
 paru -S --needed \
   tela-circle-icon-theme bibata-cursor-theme whitesur-gtk-theme \
-  wofi-emoji wofi-bluetooth \
+  wofi-emoji \
   brave-bin onlyoffice-bin topgrade \
   pnpm
 ```
 
 **Notes:**
-- Install **Brave / OnlyOffice / Zed** from pacman or AUR depending on the package name available on your system (do not install duplicates).
+- `bluetui` and `wiremix` may come from official repos or AUR depending on mirror/version—verify with `pacman -Ss` / `paru -Ss`.
 - `bitwarden` is the official GUI client (chosen instead of `pass`/`wofi-pass`/`rbw`).
-- `swaylock-effects` is required because the swaylock config uses blur/vignette/clock/indicator options.
 - `pinentry-gnome3` is the configured pinentry program for GPG; install the package that provides it on your Arch setup.
+- `jq` is required by `~/.config/sway/scripts/keybinds.sh`.
 
 ---
 
@@ -228,23 +246,25 @@ mkdir -p ~/Pictures/Screenshots ~/Music/playlists
 # PipeWire is usually socket-activated, but enabling is fine
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 
-# Optional services
+# Optional / system services
 systemctl --user enable --now mpd
-sudo systemctl enable --now bluetooth iwd
+sudo systemctl enable --now bluetooth iwd power-profiles-daemon
+sudo systemctl enable greetd   # only after setting up /etc/greetd (see docs/system-files.md)
 ```
+
+### System files outside `$HOME`
+
+Recreate `/usr/share/wayland-sessions/sway.desktop`, `/usr/local/bin/sway-custom` (optional), and `/etc/greetd/*` using [docs/system-files.md](docs/system-files.md).
 
 ### Wallpapers / themes / cursors
 
-- Download Gruvbox wallpapers from: <https://gruvbox-wallpapers.pages.dev/>
-- Place wallpapers in: `/usr/share/backgrounds/` (or update your Waypaper/swaylock paths)
-- The current swaylock config expects: `/usr/share/backgrounds/Gruvbox/Mandalorian.jpg`
-- Apply/install the GTK/icon/cursor themes referenced by Sway:
+- ReGreet expects a world-readable wallpaper at `/usr/share/backgrounds/arch-tokyonight-wallpaper.png`.
+- Waypaper restores your desktop wallpaper with `waypaper --restore` on Sway startup.
+- Install themes, icons, cursors, and fonts system-wide under `/usr/share/...` if you use ReGreet:
   - `WhiteSur-Dark`
-  - `Tela-circle-purple` / `Tela-circle-dark`
+  - `Tela-circle-purple` / `Tela-circle-purple-dark` (also required by `wlogout` CSS)
   - `Bibata-Modern-Ice` / `Bibata-Modern-Ice-Right`
-  - `Papirus-Dark` (Waybar tray icon theme)
-
-Most themes/icons/cursors can be installed from pacman or AUR.
+  - `Inter` / `Inter Display` and `JetBrainsMono Nerd Font`
 
 ### GPG / SSH (manual import required)
 
@@ -257,33 +277,20 @@ Most themes/icons/cursors can be installed from pacman or AUR.
 gpg --list-keys
 gpg --list-secret-keys
 ssh-add -l   # when using gpg-agent SSH support
-```
-
-- Make sure the pinentry program exists:
-
-```bash
 which pinentry-gnome3
 ```
 
-### Waybar / SwayNC / Waypaper / Kanshi
+### Kanshi / display outputs
 
-- Waybar config: `~/.config/waybar/config.jsonc` + `~/.config/waybar/style.css`
-- SwayNC config: `~/.config/swaync/config.json` + `~/.config/swaync/style.css`
-- Waypaper restores the last wallpaper with `waypaper --restore` (started by Sway)
-- Kanshi config: `~/.config/kanshi/config` (auto-applies display profiles)
-
-Check outputs for Kanshi profiles:
+Check connected outputs and update `~/.config/kanshi/config` (and `bindswitch lid:on/off` in `~/.config/sway/config`):
 
 ```bash
 swaymsg -t get_outputs
 ```
 
-Then adjust `~/.config/kanshi/config` to match your monitor names/modes.
+### Qt6 theming
 
-### Bitwarden
-
-- Use the official **Bitwarden desktop app** for vault/password management.
-- `Super + p` launches `bitwarden-desktop` in the Sway config.
+Update `color_scheme_path` in `~/.config/qt6ct/qt6ct.conf` if your username is not `penzulo`. `QT_QPA_PLATFORMTHEME=qt6ct` is exported in both `.bashrc` and Sway's D-Bus/systemd startup lines.
 
 ---
 
@@ -292,7 +299,7 @@ Then adjust `~/.config/kanshi/config` to match your monitor names/modes.
 Install the tools used by `~/.config/helix/languages.toml` to avoid broken editor features.
 
 | Language / Feature | Tool(s) | Notes |
-|---|---|---|
+| --- | --- | --- |
 | C / C++ | `clangd`, `clang-format` | from `clang` package |
 | Python | `ty`, `ruff` | `ty` may be installed manually; `ruff` from pacman |
 | JS / TS / JSX / TSX | `vtsls`, `biome` | install via pnpm/global package or system package (prefer pnpm for Node tools) |
@@ -311,43 +318,48 @@ hx --health typescript
 
 ---
 
-## 💡 Workflow & Keybinds
+## 💡 Quick Keybinds
 
-- **Super + Enter** → Terminal (Alacritty)
-- **Super + Space** → Wofi launcher
-- **Super + X** → Power menu
-- **Super + p** → Bitwarden desktop
-- **Super + Shift + w** → Waypaper
-- **Super + n** → SwayNC notification center toggle
-- **Print** → Screenshot (full screen)
-- **Shift + Print** → Screenshot (region → Satty)
-- **Super + Shift + b** → Wofi Bluetooth
-- **Super + Shift + n** → iwgtk (Wi-Fi)
+Press **`Super + Ctrl + h`** at any time for the live Wofi keybind cheat sheet parsed straight from your active Sway config.
 
-See `~/.config/sway/config` for the full keymap.
+- **`Super + Return`** → Terminal (Alacritty)
+- **`Super + Space`** → Wofi launcher
+- **`Super + x`** → Power menu (`wlogout`)
+- **`Super + Ctrl + r`** → Reload SwayFX, Waybar & SwayNC
+- **`Super + Ctrl + l`** → Lock screen (`swaylock-effects`)
+- **`Super + n`** → SwayNC notification center
+- **`Super + p`** → Bitwarden desktop
+- **`Super + Shift + w`** → Waypaper
+- **`Super + Shift + n`** → Wi-Fi TUI (`impala`)
+- **`Super + Shift + b`** → Bluetooth TUI (`bluetui`)
+- **`Ctrl + Shift + a`** → Audio mixer TUI (`wiremix`)
+- **`Print` / `Shift + Print`** → Full screenshot / region screenshot → Satty
+
+See [docs/sway-setup.md](docs/sway-setup.md) for the full workflow, scripts, and quirks, or `~/.config/sway/config` for every binding.
 
 ---
 
 ## 🛠️ Local Scripts
 
-Tracked scripts in `~/.local/bin/`:
-
-- `wofi-power-menu-local` — Wofi power menu for Sway
-- `wofi-pass` — legacy pass/wofi script (kept, but not used by default now that Bitwarden GUI is preferred)
-- `taskadd` — Taskwarrior helper
+**Tracked in `~/.local/bin/`:**
 - `git-pretty-status` — git status helper
 - `songinfo` — now-playing helper
+- `taskadd` — Taskwarrior helper
+- `wofi-power-menu-local` — legacy Wofi power menu (superseded by `wlogout`)
 
-Some keybinds reference external helpers (for example `wofi-emoji`, `wofi-bluetooth`, `waypaper`) that should be installed as packages.
+**Tracked in `~/.config/sway/scripts/`:**
+- `keybinds.sh` — live Wofi keybind cheat sheet (`swaymsg` + `jq`)
+- `reload.sh` — syntax-checks and reloads SwayFX, Waybar, and SwayNC
 
 ---
 
 ## ⚠️ Known Manual / Machine-Specific Notes
 
-- This config contains some hardcoded `/home/penzulo/...` paths (e.g. Sway scripts, Git alias). Update them for a different username.
-- `~/.config/sway/config` starts `kanshi`, `swaync`, and `waypaper --restore`.
-- If you use a display manager, configure it separately (not included in this repo).
-- Docker is installed in the package list, but enabling/using it may require extra group/daemon setup depending on your preference.
+See [docs/sway-setup.md#4-machine-specific-settings-to-adjust-on-a-new-environment](docs/sway-setup.md#4-machine-specific-settings-to-adjust-on-a-new-environment) and [docs/sway-setup.md#5-known-quirks--minor-loose-ends](docs/sway-setup.md#5-known-quirks--minor-loose-ends) for the full checklist, including:
+- Hardcoded `/home/penzulo` paths (e.g., `qt6ct.conf`, `.bashrc`)
+- Laptop-specific `kanshi` outputs, lid switch (`eDP-1`), and Waybar `BAT0`/`BAT2` + `79%` charge-cap notifications
+- External system files under `/usr/share/wayland-sessions`, `/usr/local/bin/sway-custom`, and `/etc/greetd`
+- Docker is in the package list, but enabling/group setup is left manual
 
 ---
 

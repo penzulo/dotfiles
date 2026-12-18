@@ -1,0 +1,13 @@
+profile undocked {
+    output eDP-1 enable mode 1366x768@60.003Hz position 0,0 scale 1.0
+}
+
+profile docked-clamshell {
+    output eDP-1 disable
+    output HDMI-A-1 enable mode 1920x1080 position 0,0 scale 1.0
+}
+
+profile dual-screen {
+    output eDP-1 enable mode 1366x768@60.003Hz position 0,312 scale 1.0
+    output HDMI-A-1 enable mode 1920x1080 position 1366,0 scale 1.0
+}

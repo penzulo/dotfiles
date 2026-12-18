@@ -1,0 +1,246 @@
+/* Thunar Tokyonight Night Glass Theme */
+.thunar,
+.thunar > box,
+.thunar paned,
+.thunar notebook,
+.thunar notebook > stack {
+    background-color: rgba(26, 27, 38, 0.42);
+    color: #c0caf5;
+}
+
+/* Top menubar & path bar */
+.thunar menubar,
+.thunar toolbar,
+.thunar .location-bar {
+    background-color: rgba(22, 22, 30, 0.52);
+    border-bottom: 1px solid rgba(122, 162, 247, 0.18);
+    padding: 4px 8px;
+}
+
+.thunar .path-bar button {
+    background-color: rgba(36, 40, 59, 0.48);
+    border: 1px solid rgba(192, 202, 245, 0.14);
+    border-radius: 9999px;
+    color: #a9b1d6;
+    padding: 2px 12px;
+    margin: 2px;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.thunar .path-bar button:hover {
+    background-color: rgba(122, 162, 247, 0.24);
+    border-color: rgba(122, 162, 247, 0.50);
+    color: #ffffff;
+}
+
+.thunar .path-bar button:checked {
+    background-color: rgba(122, 162, 247, 0.34);
+    border-color: rgba(122, 162, 247, 0.70);
+    color: #ffffff;
+}
+
+/* Left Places / Tree Sidebar */
+.thunar .sidebar,
+.thunar .shortcuts-pane,
+.thunar .sidebar scrolledwindow,
+.thunar .sidebar viewport,
+.thunar .sidebar .view {
+    background-color: rgba(22, 22, 30, 0.46);
+    border-right: 1px solid rgba(122, 162, 247, 0.16);
+    color: #a9b1d6;
+}
+
+.thunar .sidebar row {
+    border-radius: 9999px;
+    margin: 2px 6px;
+    padding: 4px 8px;
+}
+
+.thunar .sidebar row:selected {
+    background-color: rgba(122, 162, 247, 0.30);
+    color: #ffffff;
+}
+
+/* Main File View */
+.thunar .standard-view,
+.thunar .standard-view scrolledwindow,
+.thunar .standard-view viewport,
+.thunar .standard-view .view,
+.thunar .standard-view iconview {
+    background-color: rgba(26, 27, 38, 0.38);
+    color: #c0caf5;
+}
+
+.thunar .standard-view .view:selected,
+.thunar .standard-view iconview:selected {
+    background-color: rgba(122, 162, 247, 0.32);
+    border-radius: 10px;
+    color: #ffffff;
+}
+
+/* Bottom Statusbar */
+.thunar statusbar {
+    background-color: rgba(22, 22, 30, 0.52);
+    border-top: 1px solid rgba(122, 162, 247, 0.16);
+    color: #7aa2f7;
+    padding: 2px 10px;
+}
+
+/* Context Menus */
+.thunar menu {
+    background-color: rgba(26, 27, 38, 0.88);
+    border: 1px solid rgba(122, 162, 247, 0.32);
+    border-radius: 14px;
+    padding: 4px;
+}
+
+.thunar menuitem {
+    border-radius: 8px;
+    padding: 4px 10px;
+    color: #c0caf5;
+}
+
+.thunar menuitem:hover {
+    background-color: rgba(122, 162, 247, 0.28);
+    color: #ffffff;
+}
+
+/* Qalculate! Tokyonight Night Glass Theme */
+#main_window,
+#main_window > box,
+#main_window stack,
+#main_window paned,
+#main_window notebook,
+#main_window notebook > stack {
+    background-color: rgba(26, 27, 38, 0.42);
+    color: #c0caf5;
+}
+
+/* Headerbar & Menubar */
+#qalculate_main_window headerbar,
+#qalculate_main_window .titlebar,
+#qalculate_main_window menubar,
+#qalculate_main_window toolbar {
+    background-color: rgba(22, 22, 30, 0.52);
+    border-bottom: 1px solid rgba(122, 162, 247, 0.18);
+    color: #c0caf5;
+}
+
+/* Expression Input & Result Display */
+#qalculate_main_window entry {
+    background-color: rgba(22, 22, 30, 0.58);
+    border: 1px solid rgba(122, 162, 247, 0.28);
+    border-radius: 10px;
+    color: #c0caf5;
+    caret-color: #7aa2f7;
+    padding: 6px 10px;
+}
+
+#qalculate_main_window entry:focus {
+    border-color: rgba(122, 162, 247, 0.70);
+    background-color: rgba(22, 22, 30, 0.72);
+}
+
+#qalculate_main_window scrolledwindow,
+#qalculate_main_window viewport,
+#qalculate_main_window textview,
+#qalculate_main_window textview text,
+#qalculate_main_window treeview.view {
+    background-color: rgba(26, 27, 38, 0.38);
+    color: #c0caf5;
+}
+
+#qalculate_main_window treeview.view:selected {
+    background-color: rgba(122, 162, 247, 0.32);
+    color: #ffffff;
+}
+
+/* Keypad & Toolbar Buttons */
+#qalculate_main_window button {
+    background-color: rgba(36, 40, 59, 0.48);
+    border: 1px solid rgba(192, 202, 245, 0.14);
+    border-radius: 10px;
+    color: #a9b1d6;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+#qalculate_main_window button:hover {
+    background-color: rgba(122, 162, 247, 0.24);
+    border-color: rgba(122, 162, 247, 0.50);
+    color: #ffffff;
+}
+
+#qalculate_main_window button:active,
+#qalculate_main_window button:checked {
+    background-color: rgba(122, 162, 247, 0.34);
+    border-color: rgba(122, 162, 247, 0.70);
+    color: #ffffff;
+}
+
+/* Menus & Popovers */
+#qalculate_main_window menu,
+#qalculate_main_window popover {
+    background-color: rgba(26, 27, 38, 0.88);
+    border: 1px solid rgba(122, 162, 247, 0.32);
+    border-radius: 14px;
+    color: #c0caf5;
+}
+
+#qalculate_main_window menuitem:hover {
+    background-color: rgba(122, 162, 247, 0.28);
+    color: #ffffff;
+}
+
+/* Pinentry-GTK & GTK3 Dialogs (Tokyonight Night Glass) */
+dialog,
+dialog > box,
+dialog .dialog-vbox {
+    background-color: rgba(26, 27, 38, 0.78);
+    color: #c0caf5;
+    border-radius: 16px;
+}
+
+dialog label {
+    color: #c0caf5;
+}
+
+/* Passphrase input pill */
+dialog entry {
+    background-color: rgba(36, 40, 59, 0.85);
+    border: 1px solid rgba(122, 162, 247, 0.35);
+    border-radius: 9999px;
+    color: #c0caf5;
+    padding: 6px 14px;
+    caret-color: #7aa2f7;
+    box-shadow: none;
+}
+
+dialog entry:focus {
+    border-color: #7aa2f7;
+    background-color: rgba(36, 40, 59, 0.96);
+}
+
+/* Cancel & OK pill buttons */
+dialog .dialog-action-area button,
+dialog button {
+    background-color: rgba(36, 40, 59, 0.75);
+    border: 1px solid rgba(192, 202, 245, 0.16);
+    border-radius: 9999px;
+    color: #c0caf5;
+    padding: 5px 16px;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+dialog .dialog-action-area button:hover,
+dialog button:hover {
+    background-color: rgba(122, 162, 247, 0.25);
+    border-color: rgba(122, 162, 247, 0.55);
+    color: #ffffff;
+}
+
+dialog .dialog-action-area button.suggested-action,
+dialog button.default {
+    background-color: rgba(122, 162, 247, 0.28);
+    border-color: rgba(122, 162, 247, 0.65);
+    color: #ffffff;
+}
